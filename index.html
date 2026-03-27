@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年度 林研究室 研究室説明会</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans JP', sans-serif; 
+            margin: 0; 
+            overflow: hidden; 
+            background-color: #f8fafc; 
+            color: #1e293b; 
+        }
+
+        #slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            max-width: 177.77vh; 
+            max-height: 56.25vw; 
+            background-color: #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding: 3rem 4rem; 
+            box-sizing: border-box;
+            animation: fadeIn 0.3s ease-out;
+            overflow-y: auto; 
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .slide-header-accent {
+            width: 8px;
+            height: 2.5rem;
+            background-color: #2563eb;
+            margin-right: 1rem;
+            border-radius: 4px;
+        }
+
+        .slide-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.025em;
+        }
+
+        .nav-controls {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 50;
+        }
+
+        .nav-btn {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 500;
+            z-index: 50;
+        }
+
+        .text-accent { color: #2563eb; }
+        .bg-accent { background-color: #2563eb; }
+        
+        .blue-gradient-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title-slide-accent {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 0;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .flow-arrow {
+            color: #94a3b8;
+            font-size: 2rem;
+            margin: 0 1rem;
+        }
+
+        .role-badge-teacher {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .role-badge-student {
+            background-color: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="slide-container">
+        
+        <!-- Slide 1: 表紙 -->
+        <div class="slide active" id="slide-1">
+            <div class="title-slide-accent"></div>
+            
+            <div class="relative z-10 flex flex-col justify-center h-full max-w-4xl">
+                <div class="w-16 h-1 bg-accent mb-8"></div>
+                
+                <h1 class="text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-12 tracking-tight">
+                    2026年度 林研究室<br>
+                    <span class="blue-gradient-text">研究室説明会</span>
+                </h1>
+                
+                <div class="mt-auto mb-10">
+                    <p class="text-xl text-gray-800 font-bold mb-2">林 大誠 (Daisei Hayashi)</p>
+                    <p class="text-lg text-gray-500 font-medium mb-8">福岡国際医療福祉大学 医療学部 診療放射線学科</p>
+                    <p class="text-md text-gray-400 font-medium"><i class="fa-regular fa-calendar mr-2"></i> 2026年 3月 27日</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: 研究室の特色 -->
+        <div class="slide" id="slide-2">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">林研究室の特色</h2>
+            </div>
+            
+            <div class="flex-1 flex flex-col justify-center py-4">
+                <div class="grid grid-cols-3 gap-6 h-full">
+                    <div class="feature-card border-t-4 border-blue-500">
+                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-blue-600 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-3 text-gray-900">モダリティを問わない</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                            X線、CT、MRI、超音波など、特定の装置に縛られません。対象とする疾患や目的に合わせ、最適な画像データとAI技術を組み合わせた柔軟な研究が可能です。
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card border-t-4 border-teal-500">
+                        <div class="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center mb-4 text-teal-600 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-3 text-gray-900">活発なコラボレーション</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                            学内外の他研究室や他学科、医療機関との連携を重視しています。横串の繋がりにより、多角的な視点から医療AIの開発に取り組みます。
+                        </p>
+                    </div>
+
+                    <div class="feature-card border-t-4 border-orange-500">
+                        <div class="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center mb-4 text-orange-600 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-3 text-gray-900">圧倒的なスピード感</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm">
+                            AI＋SE経験者（教員）による実装とオープンデータの活用により、プログラミングのハードルを下げます。アイデアを素早く形にしていくスピードを重視します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: 研究内容の概要 -->
+        <div class="slide" id="slide-3">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">研究内容の概要（2つの柱）</h2>
+            </div>
+            
+            <div class="flex-1 flex gap-6 items-stretch py-2">
+                <div class="w-1/2 bg-gray-50 rounded-2xl p-6 border border-gray-200 relative overflow-hidden flex flex-col">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-blue-600"></div>
+                    <span class="text-blue-600 font-black text-6xl opacity-5 absolute top-4 right-4">01</span>
+                    <h3 class="text-2xl font-bold mb-1">医療AIを「作る」</h3>
+                    <p class="text-gray-500 font-medium mb-6 text-sm">コンピュータビジョン（画像解析）の応用</p>
+                    
+                    <ul class="space-y-4 flex-1">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-list-check text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">病気を見分ける (画像分類)</h4>
+                                <p class="text-xs text-gray-600 mt-1">画像＋所見テキストを組み合わせて高精度に判定</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-expand text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">場所を見つける (物体検出)</h4>
+                                <p class="text-xs text-gray-600 mt-1">微小な病変（結節等）を見逃さず自動マーキング</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-wand-magic-sparkles text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">形をなぞる (領域分割)</h4>
+                                <p class="text-xs text-gray-600 mt-1">臓器・腫瘍の輪郭抽出とコンツーリングの自動化</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-image text-blue-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">画質を高める (高画質化)</h4>
+                                <p class="text-xs text-gray-600 mt-1">低線量画像のノイズ除去や超解像技術の適用</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="w-1/2 bg-gray-50 rounded-2xl p-6 border border-gray-200 relative overflow-hidden flex flex-col">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-teal-500"></div>
+                    <span class="text-teal-600 font-black text-6xl opacity-5 absolute top-4 right-4">02</span>
+                    <h3 class="text-2xl font-bold mb-1">汎用AIを「活用する」</h3>
+                    <p class="text-gray-500 font-medium mb-6 text-sm">大規模言語モデル（LLM）の医療現場への適用</p>
+                    
+                    <ul class="space-y-4 flex-1">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-robot text-teal-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">国試対策チャットボット</h4>
+                                <p class="text-xs text-gray-600 mt-1">過去問や教科書に基づき、根拠ある解説を生成</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-book-medical text-teal-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">院内マニュアル検索ボット</h4>
+                                <p class="text-xs text-gray-600 mt-1">現場のルールを学習し、実務を即座に助けるシステム</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-users-gear text-teal-500 mt-1 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800 text-sm">複数AIの連携 (マルチエージェント)</h4>
+                                <p class="text-xs text-gray-600 mt-1">複数のAIが役割分担して議論・提案を行う仕組み</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: AIの種類1 -->
+        <div class="slide" id="slide-4">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">【作る】AIの種類 ①</h2>
+            </div>
+            
+            <div class="flex-1 flex gap-6 items-stretch py-2">
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-xl">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">分類 (Classification)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">
+                        画像から疾患の有無や種類を判別します。単なる画像判定だけでなく、放射線所見テキストと統合した高度な判断を目指します。
+                    </p>
+                    <div class="bg-gray-100 p-4 rounded-2xl shadow-inner text-center mt-auto flex justify-center items-center h-[240px]">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                            <rect width="400" height="300" fill="#0f172a" rx="16"/>
+                            <defs>
+                                <linearGradient id="lungGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e293b"/>
+                                    <stop offset="100%" stop-color="#334155"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M190,40 C120,40 70,120 70,240 C70,290 130,310 190,300 C195,298 195,250 190,240 Z" fill="url(#lungGradient)"/>
+                            <path d="M210,40 C280,40 330,120 330,240 C330,290 270,310 210,300 C205,298 205,250 210,240 Z" fill="url(#lungGradient)"/>
+                            <rect x="185" y="20" width="30" height="280" fill="#475569" opacity="0.3" rx="10"/>
+                            <path d="M170,140 C210,120 240,160 240,220 C240,260 190,290 170,240 Z" fill="#64748b" opacity="0.4"/>
+                            <g transform="translate(40, 60)">
+                                <rect width="220" height="80" rx="12" fill="#1e293b" fill-opacity="0.9" stroke="#ef4444" stroke-width="2"/>
+                                <text x="20" y="30" fill="#94a3b8" font-size="12" font-weight="bold" letter-spacing="1">AI DIAGNOSIS</text>
+                                <text x="20" y="55" fill="#ef4444" font-weight="900" font-size="20">Pneumonia</text>
+                                <text x="170" y="55" fill="#ef4444" font-size="16" font-weight="bold">92%</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center text-orange-600 text-xl">
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">物体検出 (Detection)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">
+                        病変の位置を特定し、バウンディングボックス（枠）でマーキングします。微小な病変の見逃しを防ぐ強力なサポートツールです。
+                    </p>
+                    <div class="bg-gray-100 p-4 rounded-2xl shadow-inner text-center mt-auto flex justify-center items-center h-[240px]">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                            <rect width="400" height="300" fill="#0f172a" rx="16"/>
+                            <ellipse cx="200" cy="150" rx="120" ry="140" fill="#1e293b" stroke="#334155" stroke-width="4"/>
+                            <path d="M200,10 C150,10 90,60 90,150 C90,220 150,280 200,280 C250,280 310,220 310,150 C310,60 250,10 200,10 Z" fill="#2d3748"/>
+                            <path d="M180,110 Q160,90 150,140 Q160,180 180,160 Z" fill="#0f172a" opacity="0.6"/>
+                            <path d="M220,110 Q240,90 250,140 Q240,180 220,160 Z" fill="#0f172a" opacity="0.6"/>
+                            <g transform="translate(210, 60)">
+                                <rect width="70" height="70" fill="none" stroke="#f97316" stroke-width="3" stroke-dasharray="8 4" class="animate-pulse"/>
+                                <rect x="0" y="-25" width="85" height="22" rx="4" fill="#f97316"/>
+                                <text x="6" y="-10" fill="white" font-size="11" font-weight="bold">LESION 0.99</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: AIの種類2 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">【作る】AIの種類 ②</h2>
+            </div>
+            
+            <div class="flex-1 flex gap-6 items-stretch py-2">
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-xl">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">領域分割 (Segmentation)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">
+                        臓器や腫瘍の輪郭をピクセル単位で抽出します。放射線治療計画におけるコンツーリングの自動化や体積計算に直結します。
+                    </p>
+                    <div class="bg-gray-100 p-4 rounded-2xl shadow-inner text-center mt-auto flex justify-center items-center h-[240px]">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                            <rect width="400" height="300" fill="#0f172a" rx="16"/>
+                            <ellipse cx="200" cy="150" rx="140" ry="110" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <path d="M120,110 C80,110 60,150 80,190 C100,230 180,210 200,170 C220,130 180,110 120,110 Z" fill="#334155"/>
+                            <path d="M120,110 C80,110 60,150 80,190 C100,230 180,210 200,170 C220,130 180,110 120,110 Z" fill="#a855f7" fill-opacity="0.4" stroke="#d8b4fe" stroke-width="3"/>
+                            <circle cx="100" cy="160" r="25" fill="#ec4899" fill-opacity="0.7" stroke="#fbcfe8" stroke-width="2"/>
+                            <rect x="250" y="85" width="110" height="28" rx="4" fill="#a855f7" fill-opacity="0.2" stroke="#d8b4fe" stroke-width="1"/>
+                            <text x="260" y="104" fill="#d8b4fe" font-size="13" font-weight="bold">Organ: 480cc</text>
+                            <rect x="220" y="215" width="110" height="28" rx="4" fill="#ec4899" fill-opacity="0.2" stroke="#fbcfe8" stroke-width="1"/>
+                            <text x="230" y="234" fill="#fbcfe8" font-size="13" font-weight="bold">Tumor: 12cc</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600 text-xl">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">異常検知 (Anomaly)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">
+                        「正常」を学習したAIが、そこから外れた「違感」をヒートマップで可視化します。未知の疾患にも対応可能です。
+                    </p>
+                    <div class="bg-gray-100 p-4 rounded-2xl shadow-inner text-center mt-auto flex justify-center items-center h-[240px]">
+                        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-lg">
+                            <rect width="400" height="300" fill="#0f172a" rx="16"/>
+                            <defs>
+                                <radialGradient id="heatRad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ef4444" stop-opacity="0.9"/>
+                                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <path d="M190,40 C120,40 70,120 70,240 C70,290 130,310 190,300 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <path d="M210,40 C280,40 330,120 330,240 C330,290 270,310 210,300 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <circle cx="120" cy="180" r="60" fill="url(#heatRad)" class="animate-pulse"/>
+                            <rect x="20" y="20" width="280" height="40" rx="8" fill="#000" fill-opacity="0.6" stroke="#fbbf24" stroke-width="1"/>
+                            <text x="70" y="45" fill="#fbbf24" font-weight="bold" font-size="15" letter-spacing="1">ANOMALY DETECTED</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: AIの種類3 -->
+        <div class="slide" id="slide-6">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">【作る】AIの種類 ③</h2>
+            </div>
+            
+            <div class="flex-1 flex flex-col justify-center py-2">
+                <div class="w-full bg-white rounded-2xl p-8 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center gap-8 h-full">
+                    <div class="md:w-1/2">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900">高画質化 (Image Enhancement)</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            低線量や短時間撮影で得られたノイズの多い画像を、AI（超解像・デノイズ技術）を用いてクリアな画像に復元します。
+                        </p>
+                        <p class="text-gray-600 leading-relaxed mb-6 font-bold text-sm bg-green-50 p-3 rounded-lg border-l-4 border-green-500">
+                            「被ばく線量の低減」と「読影しやすい高画質」の両立を目指す、放射線技師ならではの重要なアプローチです。
+                        </p>
+                    </div>
+
+                    <div class="md:w-1/2 w-full bg-gray-900 rounded-2xl p-6 relative overflow-hidden flex justify-center items-center h-64 shadow-inner">
+                        <div class="absolute top-4 left-4 bg-black/50 text-white text-[10px] px-2 py-1 rounded z-10">Low-Dose / Noisy</div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white text-[10px] font-bold px-2 py-1 rounded shadow z-10">AI Enhanced</div>
+                        
+                        <div class="w-full h-full flex relative z-0">
+                            <div class="w-1/2 border-r-2 border-white/20 relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full opacity-60" fill="none">
+                                    <ellipse cx="100" cy="50" rx="60" ry="40" fill="#334155"/>
+                                    <pattern id="noise" width="4" height="4" patternUnits="userSpaceOnUse">
+                                        <rect width="1" height="1" fill="#fff" fill-opacity="0.2"/>
+                                    </pattern>
+                                    <rect width="100%" height="100%" fill="url(#noise)"/>
+                                </svg>
+                            </div>
+                            <div class="w-1/2 relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full" fill="none">
+                                    <ellipse cx="0" cy="50" rx="60" ry="40" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                                    <circle cx="10" cy="40" r="10" fill="#0f172a"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="absolute w-8 h-8 bg-white rounded-full flex items-center justify-center text-gray-800 shadow-lg z-10">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: AIを活用する -->
+        <div class="slide" id="slide-7">
+            <div class="slide-header">
+                <div class="slide-header-accent" style="background-color: #0d9488;"></div>
+                <h2 class="slide-title">【活用】汎用AI (LLM) の医療適用</h2>
+            </div>
+            
+            <div class="flex-1 flex flex-col justify-center">
+                <p class="text-lg text-gray-600 mb-8 font-medium">ChatGPT等の大規模言語モデル（LLM）に<span class="text-teal-600 font-bold border-b-2 border-teal-200">医療・専門知識を学習させ</span>、実務や教育を助けるシステムを構築します。</p>
+                
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">RAG (検索拡張生成) 技術</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            AIが嘘（ハルシネーション）をつかないよう、最新のガイドライン、教科書、過去問などの「根拠データ」をAIに参照させてから回答させる仕組みを構築します。
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                        <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gray-900">マルチエージェント連携</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            「解説するAI」「採点するAI」「補足するAI」など、複数の役割を持ったAI同士を連携させ、ユーザーに対してより高度で多角的なサポートを提供します。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: 実際の例 -->
+        <div class="slide" id="slide-8">
+            <div class="slide-header">
+                <div class="slide-header-accent" style="background-color: #0d9488;"></div>
+                <h2 class="slide-title">【活用】LLM開発の具体例</h2>
+            </div>
+            
+            <div class="flex-1 flex gap-8 items-stretch py-2">
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">国家試験対策アシスタント</h3>
+                    <div class="bg-gray-50 p-4 rounded-xl flex-1 flex flex-col gap-3 overflow-y-auto border border-gray-100">
+                        <div class="self-end bg-blue-500 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] text-sm shadow-sm">
+                            MRIのT1強調像で脂肪が高信号になる理由は？
+                        </div>
+                        <div class="self-start bg-white p-3 rounded-2xl rounded-tl-none border border-gray-200 max-w-[90%] text-sm shadow-sm relative">
+                            <div class="absolute -top-2 -left-2 bg-teal-100 text-teal-700 text-[8px] font-bold px-2 py-0.5 rounded">RAG AI</div>
+                            脂肪組織は縦緩和時間（T1）が短いため、短い繰り返し時間（TR）でも磁化が早く回復し、高い信号強度として画像化されます。<br>
+                            <span class="block mt-2 text-[10px] text-gray-400 border-t pt-1">【根拠: 放射線物理学 第3版 p.142】</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-1/2 bg-white rounded-2xl p-6 border border-gray-200 shadow-sm flex flex-col">
+                    <h3 class="text-lg font-bold mb-4 text-gray-900 border-b pb-2">院内マニュアル検索ボット</h3>
+                    <div class="bg-gray-50 p-4 rounded-xl flex-1 flex flex-col gap-3 overflow-y-auto border border-gray-100">
+                        <div class="self-end bg-blue-500 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] text-sm shadow-sm">
+                            造影CT前のクレアチニン値の基準は？
+                        </div>
+                        <div class="self-start bg-white p-3 rounded-2xl rounded-tl-none border border-gray-200 max-w-[90%] text-sm shadow-sm relative">
+                            <div class="absolute -top-2 -left-2 bg-teal-100 text-teal-700 text-[8px] font-bold px-2 py-0.5 rounded">Manual Bot</div>
+                            当院のガイドラインでは、eGFRが45未満の場合は造影剤の使用を慎重に検討し、主治医へ確認することとなっています。<br>
+                            <span class="block mt-2 text-[10px] text-gray-400 border-t pt-1">【参照: 安全管理マニュアル 第4章 2節】</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: AI開発のフロー -->
+        <div class="slide" id="slide-9">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">全体の開発基本フロー</h2>
+            </div>
+            
+            <div class="flex-1 flex flex-col justify-center">
+                <p class="text-lg text-gray-600 mb-10 font-medium">ゼロからプログラミングするのではなく、<span class="text-blue-600 font-bold border-b-2 border-blue-200">強力な既存技術を医療データに適用する</span>のが基本のアプローチです。</p>
+                
+                <div class="flex items-center justify-between w-full bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
+                    <div class="flex flex-col items-center text-center w-1/3 px-2">
+                        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 text-2xl mb-4 border-2 border-gray-300">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <h4 class="font-bold text-base mb-2">1. 既存AIの実装</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">世界で公開されている最先端のAIモデル（YOLO, U-Net, Diffusion等）をベースとして用意します。</p>
+                    </div>
+                    
+                    <i class="fa-solid fa-arrow-right flow-arrow text-blue-300"></i>
+
+                    <div class="flex flex-col items-center text-center w-1/3 px-2">
+                        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-2xl mb-4 border-2 border-blue-200 shadow-sm">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h4 class="font-bold text-base mb-2 text-blue-800">2. 医療データの投入</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">オープンデータ（MIMIC-CXR等）や画像を入力し、医療特化型のAI（ファインチューニング）へと育成します。</p>
+                    </div>
+
+                    <i class="fa-solid fa-arrow-right flow-arrow text-blue-300"></i>
+
+                    <div class="flex flex-col items-center text-center w-1/3 px-2">
+                        <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center text-orange-600 text-2xl mb-4 border-2 border-orange-200 shadow-sm">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h4 class="font-bold text-base mb-2 text-orange-800">3. 評価・改良</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">出力結果を「医学的な視点」から評価し、モデル構造やデータセットの改良へとフィードバックします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: 工学と医学の役割分担 -->
+        <div class="slide" id="slide-10">
+            <div class="slide-header">
+                <div class="slide-header-accent"></div>
+                <h2 class="slide-title">工学と医学の役割分担</h2>
+            </div>
+            
+            <div class="flex-1 flex flex-col justify-center">
+                <p class="text-base text-gray-600 mb-6 font-medium">
+                    実装は<span class="text-blue-600 font-bold">学生主体で行いつつ教員・AIがサポート</span>します。学生の最大のミッションは<span class="text-green-600 font-bold border-b-2 border-green-200">「医療者の視点からAIを評価し、改良のサイクルを回すこと」</span>です。
+                </p>
+
+                <div class="relative w-full bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    
+                    <!-- ゼミ・ミーティングの背景枠 -->
+                    <div class="absolute bg-blue-50/50 border-2 border-dashed border-blue-300 rounded-xl z-0"
+                         style="right: 1.5rem; top: 1.5rem; bottom: 1.5rem; width: 30%;">
+                        <div class="absolute -top-3 w-full flex justify-center">
+                            <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-3 py-0.5 rounded-full shadow border border-blue-200 whitespace-nowrap">ゼミ・ミーティング</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-y-12 gap-x-4 relative z-10 pt-6 px-2">
+                        
+                        <!-- ① 既存AI実装 -->
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="flex gap-1 mb-2">
+                                <span class="bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded text-[9px] font-bold">学生主体</span>
+                                <span class="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[9px] font-bold">教員・AI支援</span>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 mb-1 border border-gray-300 text-lg z-10">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h4 class="font-bold text-xs mb-1">① 既存AI実装</h4>
+                            <p class="text-[9px] text-gray-500">環境構築・ベース作成</p>
+                            <i class="fa-solid fa-arrow-right absolute right-[-15px] top-1/2 transform -translate-y-1/2 text-gray-300"></i>
+                        </div>
+
+                        <!-- ② データ投入 -->
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="flex gap-1 mb-2">
+                                <span class="bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded text-[9px] font-bold">学生</span>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600 mb-1 border border-gray-300 text-lg z-10">
+                                <i class="fa-solid fa-file-import"></i>
+                            </div>
+                            <h4 class="font-bold text-xs mb-1">② データ投入</h4>
+                            <p class="text-[9px] text-gray-500">データ準備・学習実行</p>
+                            <i class="fa-solid fa-arrow-right absolute right-[-15px] top-1/2 transform -translate-y-1/2 text-gray-300"></i>
+                        </div>
+
+                        <!-- ③ 結果確認 -->
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="flex gap-1 mb-2">
+                                <span class="bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded text-[9px] font-bold">学生</span>
+                                <span class="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[9px] font-bold">教員</span>
+                            </div>
+                            <div class="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-green-600 mb-1 border border-green-200 text-lg z-10 shadow-sm">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <h4 class="font-bold text-xs mb-1">③ 結果確認</h4>
+                            <p class="text-[9px] text-gray-500">臨床的妥当性評価</p>
+                            <i class="fa-solid fa-arrow-down absolute -bottom-10 left-1/2 transform -translate-x-1/2 text-gray-300 text-xl"></i>
+                        </div>
+
+                        <!-- 空セル -->
+                        <div></div>
+
+                        <!-- ⑤ 改良実装 -->
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="flex gap-1 mb-2">
+                                <span class="bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded text-[9px] font-bold">学生主体</span>
+                                <span class="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[9px] font-bold">教員・AI支援</span>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-1 border border-blue-200 text-lg z-10 shadow-sm">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <h4 class="font-bold text-xs mb-1">⑤ 改良実装</h4>
+                            <p class="text-[9px] text-gray-500">パラメータ調整・機能追加</p>
+                            <!-- ⑤から③へ戻るフィードバック矢印（斜め右上） -->
+                            <i class="fa-solid fa-arrow-right absolute right-[-25px] top-4 transform -rotate-45 text-gray-300 text-xl"></i>
+                        </div>
+
+                        <!-- ④ 議論 -->
+                        <div class="flex flex-col items-center text-center relative">
+                            <div class="flex gap-1 mb-2">
+                                <span class="bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded text-[9px] font-bold">学生</span>
+                                <span class="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded text-[9px] font-bold">教員</span>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-purple-600 mb-1 border border-purple-200 text-lg z-10 shadow-sm">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <h4 class="font-bold text-xs mb-1">④ 議論</h4>
+                            <p class="text-[9px] text-gray-500">改善方針の決定</p>
+                            <i class="fa-solid fa-arrow-left absolute left-[-15px] top-1/2 transform -translate-y-1/2 text-gray-300"></i>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: 活動詳細・要項 -->
+        <div class="slide" id="slide-11">
+            <div class="slide-header">
+                <div class="slide-header-accent" style="background-color: #3b82f6;"></div>
+                <h2 class="slide-title">活動詳細・募集要項</h2>
+            </div>
+            
+            <div class="flex-1 flex gap-8 py-2">
+                <!-- Left: Requirements -->
+                <div class="w-1/2 flex flex-col gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm h-full">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-users text-blue-500 mr-2"></i>求める人物像</h3>
+                        <p class="text-sm font-bold text-pink-600 mb-1">【Must】必須条件</p>
+                        <p class="text-sm text-gray-700 mb-4 ml-2">チームプレイができる人<br><span class="text-xs text-gray-500">（無意味に輪を乱さない）</span></p>
+                        
+                        <p class="text-sm font-bold text-green-600 mb-1">【Want】歓迎条件</p>
+                        <ul class="text-sm text-gray-700 ml-2 space-y-2">
+                            <li><i class="fa-solid fa-check text-green-500 mr-1"></i> ITやAIに興味・関心がある</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-1"></i> 一般企業への就職にも興味がある</li>
+                            <li><i class="fa-solid fa-check text-green-500 mr-1"></i> 業務やタスクを自動化して「楽」をしたい</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right: Activities -->
+                <div class="w-1/2 flex flex-col gap-6">
+                    <div class="bg-blue-600 p-6 rounded-2xl shadow-md text-white h-full flex flex-col">
+                        <h3 class="text-lg font-bold mb-4 border-b border-blue-400 pb-2"><i class="fa-regular fa-calendar-check text-white mr-2"></i>研究室の活動（予定）</h3>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold text-blue-100 mb-2"><i class="fa-solid fa-plane-departure mr-2"></i>学会発表</h4>
+                            <p class="text-sm leading-relaxed ml-6">
+                                国内主要学会（JAMIT、FIT、医療情報学会など）での<span class="font-bold text-white border-b border-white">発表を目標</span>とします。
+                            </p>
+                        </div>
+
+                        <div class="mb-6">
+                            <h4 class="font-bold text-blue-100 mb-2"><i class="fa-solid fa-comments mr-2"></i>ゼミ・ミーティング</h4>
+                            <p class="text-sm leading-relaxed ml-6">
+                                <span class="font-bold text-white">2週間に1回</span> のペースで実施（オンライン or 対面）。進捗報告や技術共有を行います。
+                            </p>
+                        </div>
+
+                        <div class="mt-auto bg-blue-800/60 p-4 rounded-xl border border-blue-400/50">
+                            <p class="text-sm font-bold text-white mb-1"><i class="fa-solid fa-circle-info mr-1"></i> ただし、上記2つとも現時点では「未定」です。</p>
+                            <p class="text-xs text-blue-100">
+                                具体的なペースや参加目標などは、配属されたメンバーで話し合って決定します。皆さんのペースに合わせて進めていきましょう！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ナビゲーション -->
+    <div class="slide-counter"><span id="current-page">1</span> / <span id="total-pages">11</span></div>
+    <div class="nav-controls">
+        <button class="nav-btn" id="btn-prev" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        let totalSlides = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            totalSlides = document.querySelectorAll('.slide').length;
+            document.getElementById('total-pages').innerText = totalSlides;
+            updateSlide();
+        });
+
+        function updateSlide() {
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            document.getElementById('current-page').innerText = currentSlide;
+            
+            document.getElementById('btn-prev').disabled = (currentSlide === 1);
+            document.getElementById('btn-next').disabled = (currentSlide === totalSlides);
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
